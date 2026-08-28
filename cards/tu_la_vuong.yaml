@@ -1,0 +1,28 @@
+id: tu_la_vuong
+lang: zh
+name: {en: "VEMACITRIN", zh: 阿修羅王}
+subtitle: {en: "HE WHO WARS WITHOUT END", zh: 戰而不止者}
+realm: a_tu_la
+element: kim
+rarity: ultra_rare
+level: 10
+hp: 220
+stage: 2
+retreat: 3
+art_prompt: >
+  a colossal many-armed asura warlord in shattered gold armor wielding a 
+  different weapon in every hand, standing in a storm above a burning 
+  battlefield
+traits:
+  - {glyph: 金, label: {en: EDGE, zh: 金}}
+  - {glyph: 臂, label: {en: ARMS, zh: 臂}}
+  - {glyph: 怒, label: {en: WRATH, zh: 怒}}
+attacks:
+  - name: {en: "Thousand Arms", zh: 千臂}
+    cost: [kim, star]
+    damage: 190
+    text: {en: "Add 20 damage for each allied card in play.", zh: "我方每有一牌追加二十傷害。"}
+  - name: {en: "War Without End", zh: 無盡戰}
+    cost: [kim, kim, star]
+    damage: 260
+    text: {en: "This card cannot be knocked out this turn.", zh: "本回合本牌不會被擊倒。"}

@@ -1,0 +1,26 @@
+id: chuc_nu
+lang: zh
+name: {en: "ZHINÜ", zh: 織女}
+subtitle: {en: "KEEPER OF THE SILVER RIVER", zh: 銀河之守}
+realm: thien
+element: thuy
+rarity: rare
+level: 6
+hp: 180
+stage: 1
+retreat: 2
+art_prompt: >
+  a celestial weaver at a loom of starlight on the bank of the milky way, 
+  trailing silk, magpies forming a bridge behind her
+traits:
+  - {glyph: 水, label: {en: STREAM, zh: 水}}
+  - {glyph: 織, label: {en: LOOM, zh: 織}}
+attacks:
+  - name: {en: "Loom of Stars", zh: 星機}
+    cost: [thuy]
+    damage: 50
+    text: {en: "Move one allied card to the bench.", zh: "移我方一牌至後備。"}
+  - name: {en: "Silver River", zh: 銀河}
+    cost: [thuy, star]
+    damage: 80
+    text: {en: "", zh: ""}

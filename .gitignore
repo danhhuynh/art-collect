@@ -1,0 +1,11 @@
+out/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Source illustrations are large and regenerable — `collect brief` writes the
+# prompt that recreates them. The brief itself is tracked.
+gen-art/*
+!gen-art/.gitkeep
+!gen-art/BRIEF.md

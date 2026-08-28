@@ -1,0 +1,34 @@
+id: ksitigarbha
+lang: en
+name: {en: KṢITIGARBHA, zh: 地藏王}
+subtitle: {en: WARDEN OF THE EARTH STORE, zh: 幽冥教主}
+realm: thien
+element: tho
+rarity: ultra_rare
+level: 10
+hp: 300
+stage: 2
+retreat: 3
+art_file: Gemini_Generated_Image_9od2cw9od2cw9od2.png
+art_prompt: >
+  a serene young bodhisattva seated in meditation on a glowing lotus throne,
+  saffron monastic robes with gold embroidery, holding a golden khakkhara staff
+  in one hand and a luminous wish-fulfilling jewel in the other, gentle spirits
+  drifting through a misty cavern of souls behind him
+traits:
+  - {glyph: 蓮, label: {en: LOTUS, zh: 蓮}}
+  - {glyph: 錫, label: {en: STAFF, zh: 錫}}
+  - {glyph: 珠, label: {en: JEWEL, zh: 珠}}
+attacks:
+  - name: {en: Vow of the Empty Hell, zh: 地獄不空}
+    cost: [tho, tho, star]
+    damage: 160
+    text:
+      en: Restores every allied card to full vitality.
+      zh: 我方全體回復至滿氣。
+  - name: {en: Six Realms Blessing, zh: 六道加持}
+    cost: [tho, star]
+    damage: 90
+    text:
+      en: Nothing may alter this card's state on the next turn.
+      zh: 下一回合本牌不受任何效果影響。

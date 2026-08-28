@@ -1,0 +1,28 @@
+id: phong_do
+lang: zh
+name: {en: "FENGDU DADI", zh: 酆都大帝}
+subtitle: {en: "SOVEREIGN OF THE GHOST CITY", zh: 鬼城之尊}
+realm: dia_nguc
+element: hoa
+rarity: ultra_rare
+level: 10
+hp: 260
+stage: 2
+retreat: 3
+art_prompt: >
+  a towering underworld emperor on a black throne of the ghost city, 
+  crowned and robed in vermilion and soot, a jade seal in one hand, pyres 
+  and gate towers stretching behind him
+traits:
+  - {glyph: 火, label: {en: PYRE, zh: 火}}
+  - {glyph: 印, label: {en: SEAL, zh: 印}}
+  - {glyph: 冕, label: {en: CROWN, zh: 冕}}
+attacks:
+  - name: {en: "Ledger of the Dead", zh: 死籍}
+    cost: [hoa, star]
+    damage: 180
+    text: {en: "Look at the top five cards of your opponent's deck.", zh: "查看對手牌堆頂五張。"}
+  - name: {en: "Decree of Fengdu", zh: 酆都敕}
+    cost: [hoa, hoa, star]
+    damage: 240
+    text: {en: "Knocked-out enemy cards cannot be revived.", zh: "被擊倒的敵牌不得復生。"}

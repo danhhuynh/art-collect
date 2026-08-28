@@ -1,0 +1,21 @@
+id: kim_dong
+lang: en
+name: {en: "GOLDEN BOY", zh: 金童}
+subtitle: {en: "ATTENDANT OF THE JADE COURT", zh: 玉京侍者}
+realm: thien
+element: kim
+rarity: normal
+level: 3
+hp: 140
+stage: 1
+retreat: 1
+art_prompt: >
+  a young celestial attendant in white and gold court robes ringing a small 
+  bronze bell, clouds and jade steps behind him
+traits:
+  - {glyph: 金, label: {en: GILT, zh: 金}}
+attacks:
+  - name: {en: "Bell of Summons", zh: 召鈴}
+    cost: [kim]
+    damage: 40
+    text: {en: "Draw one card.", zh: "抽一張牌。"}

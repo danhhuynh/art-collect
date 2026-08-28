@@ -1,0 +1,22 @@
+id: thay_dong
+lang: en
+name: {en: SPIRIT MEDIUM, zh: 靈媒}
+subtitle: {en: VOICE OF THE VILLAGE ALTAR, zh: 鄉祠之口}
+realm: nhan
+element: thuy
+rarity: normal
+level: 3
+hp: 120
+stage: 1
+retreat: 1
+art_prompt: >
+  an old spirit medium in a red ceremonial robe kneeling before a village
+  altar, incense smoke curling around brass candlesticks, rain outside the
+  open doorway
+traits:
+  - {glyph: 水, label: {en: WATER, zh: 水}}
+attacks:
+  - name: {en: Incense Trance, zh: 香定}
+    cost: [thuy]
+    damage: 50
+    text: {en: Restore 20 vitality to this card., zh: 本牌回復二十氣。}

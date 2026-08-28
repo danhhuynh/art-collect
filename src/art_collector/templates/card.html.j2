@@ -1,0 +1,137 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>{{ css|safe }}</style>
+
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <!-- 卷草 scroll curl, drawn once and rotated into each corner -->
+    <g id="curl" stroke="currentColor" fill="none"
+       stroke-width="3.2" stroke-linecap="round">
+      <path d="M4 84 C4 44 16 14 50 8 C74 4 86 20 78 33 C71 44 52 44 47 32
+               C42 21 54 12 63 18"/>
+      <path d="M12 84 C12 52 22 26 46 18" stroke-width="1.8" opacity=".65"/>
+      <path d="M4 84 C24 82 34 70 38 56" stroke-width="1.8" opacity=".5"/>
+      <circle cx="62" cy="27" r="2.8" fill="currentColor" stroke="none"/>
+    </g>
+
+    <!-- 如意 ruyi cloud band for the head of the stele -->
+    <g id="cloud" fill="currentColor">
+      <path d="M120 8 C132 8 140 16 141 26 C154 22 168 30 168 42 L72 42
+               C72 30 86 22 99 26 C100 16 108 8 120 8 Z" opacity=".92"/>
+      <path d="M40 42 C40 30 52 24 62 28 C64 20 76 18 80 26 L80 42 Z" opacity=".7"/>
+      <path d="M200 42 C200 30 188 24 178 28 C176 20 164 18 160 26 L160 42 Z" opacity=".7"/>
+      <path d="M96 42 h48 v3 h-48 z" opacity=".8"/>
+    </g>
+
+    <!-- ogee cartouche behind the title -->
+    <g id="cartouche">
+      <path d="M0 34 C26 34 30 3 62 3 H538 C570 3 574 34 600 34
+               C574 34 570 65 538 65 H62 C30 65 26 34 0 34 Z"/>
+    </g>
+  </defs>
+</svg>
+
+<div class="card" data-rarity="{{ c.rarity }}" data-lang="{{ c.lang }}"
+     data-full-art="{{ 1 if c.rarity_def.full_art else 0 }}"
+     style="--accent: {{ c.element_def.color }}">
+
+  {% if art and c.rarity_def.full_art %}
+  <div class="bleed" style="background-image:url('{{ art }}')"></div>
+  {% endif %}
+  <div class="sheen"></div>
+
+  <svg class="orn curl tl" viewBox="0 0 88 88"><use href="#curl"/></svg>
+  <svg class="orn curl tr" viewBox="0 0 88 88"><use href="#curl"/></svg>
+  <svg class="orn curl bl" viewBox="0 0 88 88"><use href="#curl"/></svg>
+  <svg class="orn curl br" viewBox="0 0 88 88"><use href="#curl"/></svg>
+  <svg class="orn collar" viewBox="0 0 240 46"><use href="#cloud"/></svg>
+
+  <div class="stage">
+
+    <div class="body">
+
+      <div class="plaque">
+        <svg class="plaque-bg" viewBox="0 0 600 68" preserveAspectRatio="none">
+          <use href="#cartouche"/>
+        </svg>
+        <div class="alt" lang="{{ c.alt }}">{{ c.alt_title }}</div>
+        <div class="title" lang="{{ c.lang }}">{{ c.title }}</div>
+      </div>
+
+      <div class="gate">
+        {% if art %}<img src="{{ art }}">{% endif %}
+        <div class="holo"></div>
+        <div class="motes"></div>
+        <div class="glaze"></div>
+      </div>
+
+      <div class="seal">
+        <span class="seal-mark">{{ c.L.vitality }}</span>
+        <span class="seal-num">{{ c.hp }}</span>
+      </div>
+
+      <div class="sutra">
+        <div class="ledger">
+          <div class="tokens">
+            {% for t in c.traits %}
+            <div class="token"><i>{{ t.glyph }}</i>
+            {% if c.t_label(t) != t.glyph %}<span>{{ c.t_label(t) }}</span>{% endif %}
+            </div>
+            {% endfor %}
+          </div>
+          <div class="under">
+            {% if c.sub %}<span class="sub" lang="{{ c.lang }}">{{ c.sub }}</span>{% endif %}
+            <span class="kind">{{ c.type_line }}</span>
+            <span class="dot">◆</span><span class="kind">{{ c.L.phase }} {{ c.stage }}</span>
+          </div>
+          <div class="rank">
+            <span class="rank-mark">{{ c.L.rank }}</span>
+            <span class="rank-num">{{ c.level }}</span>
+          </div>
+        </div>
+        {% for a in c.attacks %}
+        <div class="rite">
+          <div class="rite-head">
+            <div class="cost">
+              {% for s in c.cost_symbols(a) %}
+              <i class="token-pip" style="--pip:{{ s.color }};--pipink:{{ s.ink }}">{{ s.glyph }}</i>
+              {% endfor %}
+            </div>
+            <div class="rite-name" lang="{{ c.lang }}">{{ c.a_name(a) }}</div>
+            <div class="rite-dmg">{{ a.damage }}</div>
+          </div>
+          {% if c.a_text(a) %}<p class="rite-text">{{ c.a_text(a) }}</p>{% endif %}
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="relations">
+        <span class="rel">
+          <b>{{ c.L.bane }}</b>
+          <i class="token-pip sm" style="--pip:{{ c.weakness.color }};--pipink:{{ c.weakness.ink }}">{{ c.weakness.glyph }}</i>
+          ×2
+        </span>
+        <span class="rel">
+          <b>{{ c.L.ward }}</b>
+          <i class="token-pip sm" style="--pip:{{ c.resistance.color }};--pipink:{{ c.resistance.ink }}">{{ c.resistance.glyph }}</i>
+          −30
+        </span>
+        <span class="rel">
+          <b>{{ c.L.shift }}</b>
+          {% for _ in range(c.retreat) %}<i class="beadv"></i>{% endfor %}
+        </span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  /* A long single-word name cannot wrap, so shrink it until it fits the
+     cartouche. Runs before the screenshot is taken. */
+  document.querySelectorAll(".title").forEach((el) => {
+    let px = parseFloat(getComputedStyle(el).fontSize);
+    while (el.scrollWidth > el.clientWidth && px > 22)
+      el.style.fontSize = (px -= 1) + "px";
+  });
+</script>

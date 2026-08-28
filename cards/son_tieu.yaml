@@ -1,0 +1,21 @@
+id: son_tieu
+lang: en
+name: {en: "MOUNTAIN IMP", zh: 山魈}
+subtitle: {en: "THIEF OF THE HIGH PASS", zh: 嶺上竊者}
+realm: suc_sinh
+element: moc
+rarity: normal
+level: 2
+hp: 110
+stage: 1
+retreat: 1
+art_prompt: >
+  a small hunched mountain imp with one long arm and moss-matted fur 
+  crouching on a cliff path, clutching a stolen bundle, mist below
+traits:
+  - {glyph: 木, label: {en: BRAMBLE, zh: 木}}
+attacks:
+  - name: {en: "Snatch", zh: 攫取}
+    cost: [moc]
+    damage: 50
+    text: {en: "Discard one card from your opponent's hand at random.", zh: "隨機棄對手一張手牌。"}

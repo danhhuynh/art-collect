@@ -1,0 +1,27 @@
+id: huyen_nu
+lang: zh
+name: {en: "XUANNÜ", zh: 九天玄女}
+subtitle: {en: "TEACHER OF WAR AND TALISMAN", zh: 兵符之師}
+realm: thien
+element: kim
+rarity: super_rare
+level: 9
+hp: 230
+stage: 2
+retreat: 2
+art_prompt: >
+  a stern celestial lady in phoenix-crown and dark armored silks descending 
+  on a cloud, holding a war talisman and a straight sword, nine layered 
+  heavens behind her
+traits:
+  - {glyph: 金, label: {en: EDGE, zh: 金}}
+  - {glyph: 符, label: {en: TALISMAN, zh: 符}}
+attacks:
+  - name: {en: "Talisman of Command", zh: 兵符令}
+    cost: [kim, star]
+    damage: 110
+    text: {en: "Allied cards take 20 less damage this turn.", zh: "本回合我方受傷減二十。"}
+  - name: {en: "Nine Heavens Descent", zh: 九天降}
+    cost: [kim, kim, star]
+    damage: 150
+    text: {en: "", zh: ""}

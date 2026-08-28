@@ -1,0 +1,27 @@
+id: bach_xa
+lang: zh
+name: {en: "BAI SUZHEN", zh: 白蛇}
+subtitle: {en: "SHE WHO LOVED A MORTAL", zh: 戀凡之靈}
+realm: suc_sinh
+element: thuy
+rarity: super_rare
+level: 8
+hp: 190
+stage: 2
+retreat: 2
+art_prompt: >
+  an elegant white-robed serpent spirit half-transformed, coils of pale 
+  scales beneath the hem, standing on a flooded bridge in the rain, a 
+  pagoda drowning behind her
+traits:
+  - {glyph: 水, label: {en: FLOOD, zh: 水}}
+  - {glyph: 鱗, label: {en: SCALE, zh: 鱗}}
+attacks:
+  - name: {en: "Bewitching Rain", zh: 惑雨}
+    cost: [thuy, star]
+    damage: 130
+    text: {en: "Your opponent's next attack costs one more.", zh: "對手下次攻擊多耗一枚。"}
+  - name: {en: "Flooding of the Temple", zh: 水漫金山}
+    cost: [thuy, thuy, star]
+    damage: 180
+    text: {en: "", zh: ""}

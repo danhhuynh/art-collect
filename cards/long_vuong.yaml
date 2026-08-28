@@ -1,0 +1,28 @@
+id: long_vuong
+lang: zh
+name: {en: "DRAGON KING", zh: 龍王}
+subtitle: {en: "LORD OF THE FOUR SEAS", zh: 四海之主}
+realm: suc_sinh
+element: thuy
+rarity: ultra_rare
+level: 10
+hp: 240
+stage: 2
+retreat: 3
+art_prompt: >
+  an immense azure dragon king rising from a storm sea, crowned and 
+  bearded, a luminous pearl held in one claw, palace towers of coral below 
+  the waves
+traits:
+  - {glyph: 水, label: {en: TIDE, zh: 水}}
+  - {glyph: 珠, label: {en: PEARL, zh: 珠}}
+  - {glyph: 角, label: {en: HORN, zh: 角}}
+attacks:
+  - name: {en: "Summon the Rain", zh: 行雨}
+    cost: [thuy, star]
+    damage: 180
+    text: {en: "Restore 60 vitality to every allied card.", zh: "我方全體回復六十氣。"}
+  - name: {en: "Tide of the Four Seas", zh: 四海潮}
+    cost: [thuy, thuy, star]
+    damage: 240
+    text: {en: "", zh: ""}

@@ -1,0 +1,27 @@
+id: cuu_vi_ho
+lang: zh
+name: {en: NINE-TAILED FOX, zh: 九尾狐}
+subtitle: {en: WARDEN OF THE GREEN MOUNTAIN, zh: 青丘之主}
+realm: suc_sinh
+element: moc
+rarity: rare
+level: 6
+hp: 150
+stage: 1
+retreat: 2
+art_prompt: >
+  a nine-tailed white fox spirit standing on moss-covered ruins in a bamboo
+  grove at dusk, tails fanned out and trailing pale green foxfire, amber eyes,
+  scattered fireflies
+traits:
+  - {glyph: 木, label: {en: WOOD, zh: 木}}
+  - {glyph: 尾, label: {en: TAILS, zh: 尾}}
+attacks:
+  - name: {en: Foxfire Veil, zh: 狐火障}
+    cost: [moc]
+    damage: 40
+    text: {en: Swap this card with one on your bench., zh: 與後備區一牌互換。}
+  - name: {en: Nine Tails Rend, zh: 九尾裂}
+    cost: [moc, star]
+    damage: 70
+    text: {en: "", zh: ""}

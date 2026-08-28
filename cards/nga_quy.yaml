@@ -1,0 +1,22 @@
+id: nga_quy
+lang: zh
+name: {en: HUNGRY GHOST, zh: 餓鬼}
+subtitle: {en: THE EVER-UNFED, zh: 慳貪不厭}
+realm: nga_quy
+element: thuy
+rarity: normal
+level: 4
+hp: 100
+stage: 1
+retreat: 1
+art_prompt: >
+  an emaciated hungry ghost with a swollen belly and needle-thin throat
+  crouching by a moonlit river, reaching for water that turns to ash, pale
+  blue glow, drifting mist
+traits:
+  - {glyph: 水, label: {en: WATER, zh: 水}}
+attacks:
+  - name: {en: Endless Craving, zh: 無盡渴}
+    cost: [thuy]
+    damage: 60
+    text: {en: Discard the top card of your deck., zh: 棄牌堆頂一張。}

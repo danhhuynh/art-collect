@@ -1,0 +1,21 @@
+id: du_hon
+lang: zh
+name: {en: "DRIFTING SOUL", zh: 遊魂}
+subtitle: {en: "THE ONE WHO FORGOT ITS NAME", zh: 忘名之魂}
+realm: nga_quy
+element: thuy
+rarity: normal
+level: 2
+hp: 90
+stage: 1
+retreat: 1
+art_prompt: >
+  a translucent drifting soul with a blurred face floating over a paddy 
+  field at night, reeds bending, a paper lantern drifting on the water
+traits:
+  - {glyph: 水, label: {en: MIST, zh: 水}}
+attacks:
+  - name: {en: "Cold Touch", zh: 冷觸}
+    cost: [thuy]
+    damage: 50
+    text: {en: "", zh: ""}

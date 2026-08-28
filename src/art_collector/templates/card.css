@@ -1,0 +1,385 @@
+/* Authored at 750x1050 CSS px, screenshotted at deviceScaleFactor 2 -> 1500x2100,
+   over 300dpi for a 63x88mm print.
+
+   Design language: a temple stele / hanging scroll (立軸), not a modern TCG.
+   Title runs vertically down a side rail, vitality is a carved seal, the
+   illustration sits behind a moon-gate arch, rules text lives on ruled sutra
+   paper, and every edge is a metal gradient with a bevel — flat keylines read
+   as cheap. Curves come from the SVG ornaments (卷草 curls, 如意 clouds). */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #0b0b0e;
+  display: flex; align-items: center; justify-content: center;
+  padding: 24px;
+  font-family: Optima, Candara, "Gill Sans", "Helvetica Neue", sans-serif;
+}
+[lang="zh"] {
+  font-family: "Songti SC", "Hiragino Mincho ProN", "Noto Serif CJK SC", serif;
+}
+.defs { position: absolute; width: 0; height: 0; }
+
+.card {
+  position: relative;
+  width: 750px; height: 1050px;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 22px;
+  color: #f2e8d2;
+  --accent: #b3822f;
+  --key: #d9b46a;                       /* ornament metal */
+  --metal: linear-gradient(135deg, #7a5a24, #f3dda0 18%, #c39a45 34%,
+                           #fff4c9 48%, #b9903c 64%, #ffe9ae 80%, #6f5220);
+  --plank: linear-gradient(158deg, #4a3626, #6b4f36 38%, #382a1d 100%);
+  --grain: rgba(255,255,255,.05);
+  background: var(--metal);
+  box-shadow: 0 24px 56px rgba(0,0,0,.65);
+}
+
+/* the plank sits inside the metal edge, so the edge reads as a real rim */
+.card::before {
+  content: ""; position: absolute; inset: 13px; border-radius: 14px;
+  background: var(--plank);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.45),
+              inset 0 3px 10px rgba(255,255,255,.10),
+              inset 0 -18px 40px rgba(0,0,0,.45),
+              0 0 0 2px rgba(255,255,255,.22);
+}
+/* woven grain over the plank */
+.card::after {
+  content: ""; position: absolute; inset: 13px; border-radius: 14px;
+  pointer-events: none;
+  background: repeating-linear-gradient(97deg, var(--grain) 0 1px, rgba(0,0,0,.07) 1px 6px);
+}
+
+/* iridescent sweep across the metal rim */
+.sheen {
+  position: absolute; inset: 0; border-radius: 22px; pointer-events: none;
+  opacity: 0; z-index: 1;
+  background: linear-gradient(118deg,
+    rgba(255,0,128,.34) 4%, rgba(255,196,0,.34) 20%, rgba(0,255,170,.34) 36%,
+    rgba(0,160,255,.34) 52%, rgba(180,0,255,.34) 68%, rgba(255,0,128,.34) 84%);
+  mix-blend-mode: overlay;
+  mask: linear-gradient(#000 0 0) padding-box subtract, linear-gradient(#000 0 0);
+  -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+}
+
+/* ---- rarity: the material of the stele is the tier ---- */
+.card[data-rarity="normal"] {
+  --metal: linear-gradient(135deg, #6b5a3f, #b39a6c 26%, #8a7550 52%, #c0a97b 74%, #5f503a);
+  --key: #c8ad78;
+  --plank: linear-gradient(158deg, #4a3626, #6b4f36 38%, #382a1d 100%);
+}
+.card[data-rarity="rare"] {
+  --metal: linear-gradient(135deg, #7d8f88, #e8f2ec 20%, #a9bdb4 40%,
+                           #f6fbf7 56%, #93a9a0 74%, #6d7f78);
+  --key: #dfeee6;
+  --plank: linear-gradient(158deg, #22443d, #3d6f64 38%, #1b3730 100%);
+}
+.card[data-rarity="rare"] .sheen { opacity: .30; }
+.card[data-rarity="super_rare"] {
+  --key: #ffe9b4;
+  --plank: linear-gradient(158deg, #5a3a17, #9b6c26 34%, #4a2f11 100%);
+}
+.card[data-rarity="super_rare"] .sheen { opacity: .45; }
+.card[data-rarity="ultra_rare"] {
+  --key: #ffe08a;
+  --plank: linear-gradient(158deg, #14100c, #2b2218 36%, #0c0a08 70%, #201810);
+  --grain: rgba(255,214,128,.07);
+}
+.card[data-rarity="ultra_rare"] .sheen { opacity: .6; }
+
+/* ---- SVG ornaments ---- */
+.orn { position: absolute; color: var(--key); pointer-events: none;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.7)); }
+.curl { z-index: 2; width: 104px; height: 104px; opacity: .5; }
+.curl.tl { top: 18px; left: 18px; }
+.curl.tr { top: 18px; right: 18px; transform: scaleX(-1); }
+.curl.bl { bottom: 22px; left: 22px; transform: scaleY(-1); }
+.curl.br { bottom: 22px; right: 22px; transform: scale(-1); }
+/* the cloud is the keystone of the arch, so it rides on top of everything */
+.collar {
+  z-index: 6; top: 2px; left: 50%; transform: translateX(-50%);
+  width: 150px; height: 24px; opacity: 0;
+}
+.card[data-rarity="rare"] .collar { opacity: .6; }
+.card[data-rarity="super_rare"] .collar { opacity: .9; }
+.card[data-rarity="ultra_rare"] .collar { opacity: 1; width: 178px; height: 28px; }
+
+.bleed {
+  position: absolute; inset: 13px; border-radius: 14px;
+  background-size: cover; background-position: center;
+  opacity: 0; filter: saturate(1.04) contrast(1.02);
+}
+.card[data-full-art="1"] .bleed { opacity: 1; }
+.card[data-full-art="1"] .stage {
+  /* just enough scrim to seat the chrome — the art has to stay visible under it */
+  background: radial-gradient(125% 85% at 50% 20%, rgba(12,9,6,.02), rgba(10,8,6,.16) 62%,
+              rgba(8,6,4,.30));
+  border-radius: 14px;
+}
+
+.stage {
+  position: relative; z-index: 3;
+  height: 100%;
+  display: flex;
+  padding: 8px 26px 24px;
+}
+
+/* No side rail: the illustration gets the full width. Everything that used to
+   live in the rail is now a small overlay somewhere it stays readable. */
+
+.body { flex: 1; min-width: 0; position: relative;
+  display: flex; flex-direction: column; gap: 11px; }
+
+/* ---- moon gate ---- */
+.gate {
+  position: relative; flex: 1; min-height: 0;
+  border-radius: 200px 200px 16px 16px;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 22%,
+    color-mix(in srgb, var(--accent) 45%, #fff),
+    color-mix(in srgb, var(--accent) 88%, #12100c));
+  box-shadow:
+    0 0 0 3px rgba(0,0,0,.55),
+    0 0 0 7px color-mix(in srgb, var(--key) 85%, transparent),
+    0 0 0 9px rgba(0,0,0,.4),
+    0 0 26px 4px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 10px 26px rgba(0,0,0,.55);
+}
+.gate img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* bevel + vignette so the aperture reads as carved, not pasted */
+.glaze {
+  position: absolute; inset: 0; pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(200deg, rgba(255,255,255,.22) 0 22%, transparent 46%),
+    radial-gradient(120% 78% at 50% 8%, rgba(255,255,255,.14), transparent 55%);
+  box-shadow: inset 0 0 40px rgba(0,0,0,.42), inset 0 0 0 2px rgba(255,255,255,.18);
+}
+
+.holo {
+  position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background: repeating-linear-gradient(102deg,
+      rgba(255,0,90,.5) 0 24px, rgba(255,214,0,.5) 24px 48px,
+      rgba(0,255,150,.5) 48px 72px, rgba(0,170,255,.5) 72px 96px,
+      rgba(180,0,255,.5) 96px 120px);
+  mix-blend-mode: color-dodge;
+}
+.card[data-rarity="rare"] .holo {
+  opacity: .12; mix-blend-mode: screen;
+  background: linear-gradient(118deg, transparent 36%, rgba(255,255,255,.9) 50%, transparent 64%);
+}
+.card[data-rarity="super_rare"] .holo { opacity: .13; }
+.card[data-rarity="ultra_rare"] .holo { opacity: .18; }
+
+.motes { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.card[data-rarity="ultra_rare"] .motes {
+  opacity: .9;
+  background:
+    radial-gradient(2.5px 2.5px at 14% 26%, #fff8d0 60%, transparent),
+    radial-gradient(2px 2px at 76% 18%, #fff3b0 60%, transparent),
+    radial-gradient(3px 3px at 60% 66%, #ffffff 60%, transparent),
+    radial-gradient(2px 2px at 29% 72%, #ffe9a3 60%, transparent),
+    radial-gradient(2.5px 2.5px at 86% 54%, #fff8d0 60%, transparent);
+}
+
+/* ---- vitality: the 本命燈, the life-lamp that goes out when the years do.
+   A soft flame-drop, not a hard stamp. ---- */
+.seal {
+  /* the flame tip must clear the card edge — the card clips overflow */
+  position: absolute; top: 30px; left: -6px; z-index: 5;
+  width: 82px; height: 96px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transform: rotate(-4deg);
+  border-radius: 54% 54% 46% 46% / 66% 66% 38% 38%;
+  background:
+    radial-gradient(58% 42% at 50% 74%, rgba(255,232,168,.7), transparent 72%),
+    radial-gradient(circle at 33% 24%, rgba(255,255,255,.35), transparent 56%),
+    linear-gradient(168deg, #d8452c, #a51f18 52%, #6b0f0c);
+  box-shadow:
+    inset 0 0 0 2px rgba(255,230,200,.5),
+    inset 0 -12px 24px rgba(0,0,0,.4),
+    0 0 26px 6px rgba(255,124,58,.32),
+    0 0 60px 14px rgba(255,90,40,.14),
+    0 8px 20px rgba(0,0,0,.5);
+  color: #fff4e6;
+}
+/* the flame above the wick */
+.seal::before {
+  content: ""; position: absolute; top: -15px; left: 50%;
+  width: 17px; height: 26px;
+  transform: translateX(-50%) rotate(-4deg);
+  clip-path: polygon(50% 0, 78% 42%, 100% 74%, 50% 100%, 0 74%, 22% 42%);
+  background: linear-gradient(180deg, #fff6d2, #ffb24d 46%, #e2542a);
+  filter: drop-shadow(0 0 7px rgba(255,150,60,.85));
+}
+/* smoke curl trailing off the flame */
+.seal::after {
+  content: ""; position: absolute; top: -30px; left: 62%;
+  width: 20px; height: 26px;
+  border-left: 2px solid rgba(255,214,170,.30);
+  border-radius: 60% 0 60% 0;
+  transform: rotate(12deg);
+}
+.seal-mark { font-size: 13px; letter-spacing: 1px; opacity: .92; }
+.card[data-lang="zh"] .seal-mark { font-size: 17px; letter-spacing: 2px; }
+.seal-num { font-size: 33px; font-weight: 700; line-height: .95;
+  text-shadow: 0 0 12px rgba(255,190,120,.55), 0 2px 3px rgba(0,0,0,.5); }
+
+/* ---- ogee cartouche ---- */
+.plaque { position: relative; flex: 0 0 auto; padding: 6px 54px 10px 90px;
+  text-align: center; }
+.alt { position: relative; margin-top: -2px; font-size: 18px; letter-spacing: 5px; font-weight: 600;
+  color: color-mix(in srgb, var(--key) 82%, #fff); opacity: .85; }
+.card[data-lang="zh"] .alt { font-size: 17px; letter-spacing: 4px;
+  font-family: Optima, "Gill Sans", sans-serif; }
+.plaque-bg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.plaque-bg use {
+  fill: rgba(24,17,11,.94);
+  stroke: var(--key); stroke-width: 2.4;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 10px rgba(0,0,0,.6));
+}
+.title {
+  position: relative; overflow: hidden; white-space: nowrap;
+  font-size: 37px; font-weight: 700; line-height: 1.06; letter-spacing: 1.5px;
+  background: var(--metal); -webkit-background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 1px rgba(0,0,0,.8));
+}
+.card[data-lang="zh"] .title { font-size: 42px; letter-spacing: 8px; }
+/* The gate shows nothing but art. Traits, title line and merit share one
+   header row on the sutra panel, read left to right like a temple ledger. */
+.ledger {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+  gap: 12px; padding-bottom: 7px; margin-bottom: 2px;
+  border-bottom: 2px solid color-mix(in srgb, var(--key) 55%, #8a7448);
+}
+.card[data-rarity="ultra_rare"] .ledger {
+  border-bottom-color: color-mix(in srgb, var(--key) 70%, transparent);
+}
+
+.tokens { display: flex; gap: 7px; }
+.token { text-align: center; width: 38px; }
+.token i {
+  display: grid; place-items: center;
+  width: 38px; height: 38px; font-style: normal; font-size: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #fff3cf, #cfa441 58%, #7d5b14);
+  color: #33240a;
+  font-family: "Songti SC", "Hiragino Mincho ProN", serif;
+  box-shadow: 0 0 0 2px rgba(255,246,214,.7), 0 2px 5px rgba(0,0,0,.45);
+}
+.token span { display: block; margin-top: 2px; font-size: 9px; font-weight: 700;
+  letter-spacing: .5px; color: inherit; opacity: .75; }
+
+.rank {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 54px; padding: 3px 8px 4px;
+  border-radius: 6px 6px 3px 3px;
+  background: linear-gradient(160deg, #2a2118, #100c08);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--key) 85%, transparent),
+              0 2px 6px rgba(0,0,0,.5);
+  color: #f3e6c8;
+}
+.rank-mark { font-size: 11px; letter-spacing: 1px; color: var(--key); line-height: 1.2; }
+.card[data-lang="zh"] .rank-mark { font-size: 14px; }
+.rank-num { font-size: 24px; font-weight: 700; line-height: 1; }
+
+.under {
+  text-align: center;
+  font-size: 15px; letter-spacing: 1.4px; color: #6b5a3c;
+}
+.under .dot { margin: 0 7px; font-size: 10px; color: #9a7f45; vertical-align: 2px; }
+.sub { display: block; margin-bottom: 1px; font-style: italic; font-size: 17px;
+  color: #2f2718; letter-spacing: 2px; font-weight: 600; }
+.card[data-lang="zh"] .sub { font-style: normal; }
+
+/* ---- sutra panel ---- */
+.sutra {
+  padding: 11px 18px 11px 26px;
+  display: flex; flex-direction: column; gap: 8px;
+  color: #241d13;
+  border-radius: 14px;
+  background:
+    linear-gradient(90deg, #9d2b22 0 5px, transparent 5px),
+    radial-gradient(140% 100% at 20% 0, #fbf5e6, #e6dabd 78%);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.42),
+              inset 0 0 0 4px color-mix(in srgb, var(--key) 55%, transparent),
+              inset 0 -10px 24px rgba(120,96,52,.22),
+              0 6px 16px rgba(0,0,0,.45);
+}
+/* Ultra Rare drops the paper: the panel is glass, so the illustration reads
+   straight through it. Ink flips to cream, the sutra rule flips to gold. */
+.card[data-rarity="ultra_rare"] .sutra {
+  color: #f6ecd6;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--key) 90%, transparent) 0 5px,
+                    transparent 5px),
+    linear-gradient(180deg, rgba(12,9,6,.20), rgba(9,6,4,.34));
+  backdrop-filter: blur(2px) saturate(1.05);
+  box-shadow: inset 0 0 0 2px rgba(0,0,0,.5),
+              inset 0 0 0 4px color-mix(in srgb, var(--key) 60%, transparent),
+              inset 0 1px 0 rgba(255,255,255,.14),
+              0 6px 18px rgba(0,0,0,.55);
+}
+.card[data-rarity="ultra_rare"] .under {
+  color: #e2d2ac;
+  border-bottom-color: color-mix(in srgb, var(--key) 70%, transparent);
+}
+.card[data-rarity="ultra_rare"] .under .dot { color: var(--key); }
+.card[data-rarity="ultra_rare"] .sub { color: #fff4d8; }
+.card[data-rarity="ultra_rare"] .rite-name,
+.card[data-rarity="ultra_rare"] .rite-dmg {
+  color: #fff8e6;
+  text-shadow: 0 0 10px rgba(0,0,0,.95), 0 2px 4px rgba(0,0,0,.95);
+}
+.card[data-rarity="ultra_rare"] .rite-text {
+  color: #f0e6cf; text-shadow: 0 0 8px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.95);
+}
+.card[data-rarity="ultra_rare"] .under,
+.card[data-rarity="ultra_rare"] .sub {
+  text-shadow: 0 0 8px rgba(0,0,0,.95), 0 1px 3px rgba(0,0,0,.9);
+}
+
+.rite-head { display: flex; align-items: center; gap: 12px; }
+.cost { display: flex; gap: 6px; }
+.token-pip {
+  display: grid; place-items: center; font-style: normal;
+  width: 38px; height: 38px; font-size: 21px; font-weight: 700;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%,
+    color-mix(in srgb, var(--pip) 30%, #fff), var(--pip) 70%,
+    color-mix(in srgb, var(--pip) 70%, #000));
+  color: var(--pipink);
+  box-shadow: 0 0 0 2px rgba(255,255,255,.75), 0 2px 5px rgba(0,0,0,.45);
+  font-family: "Songti SC", "Hiragino Mincho ProN", serif;
+}
+.token-pip.sm { width: 28px; height: 28px; font-size: 16px; }
+.rite-name { flex: 1; font-size: 27px; font-weight: 700; letter-spacing: .5px;
+  line-height: 1.08; text-wrap: balance; }
+.card[data-lang="zh"] .rite-name { font-size: 34px; letter-spacing: 4px; }
+.rite-dmg { font-size: 40px; font-weight: 700; }
+.rite-text { font-family: "Iowan Old Style", Palatino, Georgia, serif;
+  font-size: 20px; line-height: 1.18; color: #3a3020; }
+.card[data-lang="zh"] .rite-text { font-size: 22px; line-height: 1.3; }
+
+/* ---- relations strip ---- */
+.relations {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 7px 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(0,0,0,.5), rgba(0,0,0,.26));
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--key) 62%, transparent),
+              inset 0 4px 10px rgba(255,255,255,.06);
+  font-size: 20px; letter-spacing: 1px;
+}
+.rel { display: flex; align-items: center; gap: 8px; }
+.rel b { font-weight: 700; color: var(--key); font-size: 22px; }
+.card[data-lang="zh"] .rel b { font-size: 26px; }
+.beadv { width: 12px; height: 12px; border-radius: 50%; display: inline-block;
+  background: radial-gradient(circle at 32% 28%, #fff6d8, var(--key));
+  box-shadow: 0 1px 2px rgba(0,0,0,.6); }

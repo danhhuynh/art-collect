@@ -1,0 +1,26 @@
+id: ma_dien
+lang: zh
+name: {en: "HORSE-FACE", zh: 馬面}
+subtitle: {en: "RUNNER OF THE SUMMONS", zh: 勾魂之使}
+realm: dia_nguc
+element: kim
+rarity: rare
+level: 5
+hp: 160
+stage: 1
+retreat: 1
+art_prompt: >
+  a lean horse-faced underworld runner in a black robe sprinting with a 
+  summons writ and a soul chain, blue flames marking the road behind him
+traits:
+  - {glyph: 金, label: {en: CHAIN, zh: 金}}
+  - {glyph: 符, label: {en: WRIT, zh: 符}}
+attacks:
+  - name: {en: "Soul Writ", zh: 勾魂符}
+    cost: [kim]
+    damage: 70
+    text: {en: "", zh: ""}
+  - name: {en: "Drag to Judgment", zh: 拖審}
+    cost: [kim, star]
+    damage: 110
+    text: {en: "Switch your opponent's card with one on their bench.", zh: "將對手之牌與其後備一牌互換。"}

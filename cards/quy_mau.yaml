@@ -1,0 +1,27 @@
+id: quy_mau
+lang: zh
+name: {en: "HĀRĪTĪ", zh: 鬼子母}
+subtitle: {en: "WHO ATE CHILDREN, THEN GUARDED THEM", zh: 食子而後護子}
+realm: nga_quy
+element: moc
+rarity: super_rare
+level: 9
+hp: 160
+stage: 2
+retreat: 2
+art_prompt: >
+  a tall spectral mother in ragged green robes cradling an infant, a 
+  pomegranate split in one hand, dozens of small pale children clustered at 
+  her feet in a dark grove
+traits:
+  - {glyph: 木, label: {en: POMEGRANATE, zh: 木}}
+  - {glyph: 懷, label: {en: EMBRACE, zh: 懷}}
+attacks:
+  - name: {en: "Thousand Children", zh: 千子}
+    cost: [moc, star]
+    damage: 140
+    text: {en: "Restore 30 vitality to each allied card.", zh: "我方每牌回復三十氣。"}
+  - name: {en: "Hunger Turned Vow", zh: 飢誓}
+    cost: [moc, moc, star]
+    damage: 200
+    text: {en: "", zh: ""}

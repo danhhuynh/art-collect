@@ -1,0 +1,26 @@
+id: dao_si
+lang: en
+name: {en: "DAOIST EXORCIST", zh: 道士}
+subtitle: {en: "SEALER OF WANDERING THINGS", zh: 封游魂者}
+realm: nhan
+element: moc
+rarity: rare
+level: 6
+hp: 150
+stage: 1
+retreat: 2
+art_prompt: >
+  a travelling daoist in a worn blue robe brandishing a peachwood sword and 
+  a paper talisman in a bamboo grove at night, ink glyphs glowing
+traits:
+  - {glyph: 木, label: {en: PEACH WOOD, zh: 木}}
+  - {glyph: 符, label: {en: TALISMAN, zh: 符}}
+attacks:
+  - name: {en: "Paper Talisman", zh: 符紙}
+    cost: [moc]
+    damage: 60
+    text: {en: "", zh: ""}
+  - name: {en: "Peachwood Sword", zh: 桃木劍}
+    cost: [moc, star]
+    damage: 100
+    text: {en: "Deals 40 more damage to WRAITH cards.", zh: "對餓鬼之牌追加四十傷害。"}

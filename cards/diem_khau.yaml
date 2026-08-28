@@ -1,0 +1,26 @@
+id: diem_khau
+lang: zh
+name: {en: "FLAMING MOUTH", zh: 焰口}
+subtitle: {en: "THE THROAT THAT BURNS", zh: 焚喉者}
+realm: nga_quy
+element: hoa
+rarity: rare
+level: 6
+hp: 120
+stage: 1
+retreat: 2
+art_prompt: >
+  a gaunt hungry ghost with a needle-thin neck and flames pouring from its 
+  mouth, kneeling before an untouched offering table, ash drifting
+traits:
+  - {glyph: 火, label: {en: SCORCH, zh: 火}}
+  - {glyph: 喉, label: {en: THROAT, zh: 喉}}
+attacks:
+  - name: {en: "Burning Throat", zh: 焚喉}
+    cost: [hoa]
+    damage: 70
+    text: {en: "This card takes 10 recoil damage.", zh: "本牌承受十點反噬。"}
+  - name: {en: "Beg for Offering", zh: 乞食}
+    cost: [hoa, star]
+    damage: 110
+    text: {en: "Heal 30 if your opponent discarded this turn.", zh: "對手本回合有棄牌則回復三十氣。"}

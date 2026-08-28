@@ -1,0 +1,21 @@
+id: canh_phu
+lang: en
+name: {en: "NIGHT WATCHMAN", zh: 更夫}
+subtitle: {en: "KEEPER OF THE FIFTH WATCH", zh: 五更之守}
+realm: nhan
+element: hoa
+rarity: normal
+level: 2
+hp: 110
+stage: 1
+retreat: 1
+art_prompt: >
+  an old night watchman in a padded coat walking a village lane with a 
+  paper lantern and a wooden clapper, fog and shuttered houses
+traits:
+  - {glyph: 火, label: {en: LANTERN, zh: 火}}
+attacks:
+  - name: {en: "Lantern Round", zh: 巡燈}
+    cost: [hoa]
+    damage: 40
+    text: {en: "Look at the top two cards of your deck.", zh: "查看牌堆頂兩張。"}

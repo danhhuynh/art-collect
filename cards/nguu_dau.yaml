@@ -1,0 +1,21 @@
+id: nguu_dau
+lang: zh
+name: {en: "OX-HEAD", zh: 牛頭}
+subtitle: {en: "WARDEN OF THE FIRST COURT", zh: 初殿之卒}
+realm: dia_nguc
+element: tho
+rarity: normal
+level: 3
+hp: 130
+stage: 1
+retreat: 2
+art_prompt: >
+  a heavy ox-headed underworld guard in leather armor dragging an iron yoke 
+  and chain down a torchlit stone corridor
+traits:
+  - {glyph: 土, label: {en: YOKE, zh: 土}}
+attacks:
+  - name: {en: "Iron Yoke", zh: 鐵枷}
+    cost: [tho]
+    damage: 50
+    text: {en: "Your opponent's card cannot retreat next turn.", zh: "對手之牌下回合不能遁。"}

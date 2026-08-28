@@ -1,0 +1,27 @@
+id: thanh_hoang
+lang: zh
+name: {en: "CHENGHUANG", zh: 城隍}
+subtitle: {en: "MAGISTRATE OF THE WALLED TOWN", zh: 一城之判}
+realm: nhan
+element: tho
+rarity: super_rare
+level: 8
+hp: 190
+stage: 2
+retreat: 3
+art_prompt: >
+  a deified magistrate in black official robes and winged cap seated before 
+  a walled town at dusk, brush and register in hand, incense smoke rising 
+  from a shrine
+traits:
+  - {glyph: 土, label: {en: SEAL, zh: 土}}
+  - {glyph: 簿, label: {en: REGISTER, zh: 簿}}
+attacks:
+  - name: {en: "Census of Souls", zh: 戶籍簿}
+    cost: [tho, star]
+    damage: 130
+    text: {en: "Look at your opponent's hand.", zh: "查看對手手牌。"}
+  - name: {en: "Gate of the Walls", zh: 城門判}
+    cost: [tho, tho, star]
+    damage: 180
+    text: {en: "", zh: ""}

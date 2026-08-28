@@ -1,0 +1,29 @@
+id: diem_vuong
+lang: zh
+name: {en: YAMA, zh: 閻羅王}
+subtitle: {en: JUDGE OF THE UNDERWORLD, zh: 幽府判官}
+realm: dia_nguc
+element: hoa
+rarity: super_rare
+level: 8
+hp: 210
+stage: 2
+retreat: 3
+art_prompt: >
+  a towering crowned underworld judge in black and crimson court robes seated
+  at a stone tribunal, holding a brush and a ledger of souls, hellfire braziers
+  and hanging chains, embers rising through the dark hall
+traits:
+  - {glyph: 火, label: {en: FIRE, zh: 火}}
+  - {glyph: 判, label: {en: JUDGE, zh: 判}}
+attacks:
+  - name: {en: Ledger of Sins, zh: 罪業簿}
+    cost: [hoa, star]
+    damage: 60
+    text:
+      en: Add 30 damage for each wounded card your opponent controls.
+      zh: 對手每有一張受傷之牌，追加三十傷害。
+  - name: {en: Infernal Verdict, zh: 業火判}
+    cost: [hoa, hoa, star]
+    damage: 120
+    text: {en: This card takes 30 recoil damage., zh: 本牌承受三十反噬傷害。}

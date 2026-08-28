@@ -1,0 +1,35 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>art-collector</title>
+<style>
+  body { background:#0d0d11; color:#e8e2d4; font-family:"Avenir Next",system-ui,sans-serif;
+         margin:0; padding:40px; }
+  h1 { font-size:34px; letter-spacing:3px; font-weight:800; }
+  .sub { color:#8d8677; margin:6px 0 30px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:28px; }
+  figure { margin:0; }
+  img { width:100%; border-radius:14px; display:block;
+        box-shadow:0 10px 30px rgba(0,0,0,.6); transition:transform .18s ease; }
+  img:hover { transform:translateY(-6px) scale(1.02); }
+  figcaption { margin-top:10px; font-size:14px; letter-spacing:1px; }
+  .tag { font-size:11px; padding:3px 8px; border-radius:99px; font-weight:800; letter-spacing:1px; }
+  .normal { background:#4b4238; color:#e5dcc9; }
+  .rare { background:#c3cad4; color:#232833; }
+  .super_rare { background:linear-gradient(90deg,#f6e27a,#b8860b); color:#2a1f06; }
+  .ultra_rare { background:linear-gradient(90deg,#f6e27a,#ff7ad9,#7ad9ff,#f6e27a); color:#2a1f06; }
+  .missing { color:#8d8677; font-size:13px; margin-top:34px; }
+</style>
+<h1>ART COLLECTOR</h1>
+<div class="sub">{{ cards|length }} cards · Lục Đạo × Ngũ Hành</div>
+<div class="grid">
+  {% for c in cards %}
+  <figure>
+    <a href="cards/{{ c.id }}.png"><img src="cards/{{ c.id }}.png" alt="{{ c.title }}"></a>
+    <figcaption>
+      <span class="tag {{ c.rarity }}">{{ c.rarity_def.label }}</span>
+      {{ c.title }} · {{ c.type_line }}
+    </figcaption>
+  </figure>
+  {% endfor %}
+</div>
+{% if missing %}<div class="missing">not generated yet: {{ missing|join(", ") }}</div>{% endif %}

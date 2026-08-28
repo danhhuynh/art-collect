@@ -1,0 +1,26 @@
+id: da_xoa
+lang: zh
+name: {en: "YAKSHA", zh: 夜叉}
+subtitle: {en: "DEVOURER AT THE GATE", zh: 門下噬者}
+realm: a_tu_la
+element: kim
+rarity: rare
+level: 6
+hp: 130
+stage: 1
+retreat: 2
+art_prompt: >
+  a blue-skinned yaksha guardian with bared tusks and a heavy iron halberd 
+  standing at a temple gate, storm light behind him
+traits:
+  - {glyph: 金, label: {en: FANG, zh: 金}}
+  - {glyph: 戟, label: {en: HALBERD, zh: 戟}}
+attacks:
+  - name: {en: "Iron Halberd", zh: 鐵戟}
+    cost: [kim]
+    damage: 80
+    text: {en: "", zh: ""}
+  - name: {en: "Night Feast", zh: 夜宴}
+    cost: [kim, star]
+    damage: 130
+    text: {en: "Heal 20 for each card this attack knocked out.", zh: "每擊倒一牌回復二十氣。"}

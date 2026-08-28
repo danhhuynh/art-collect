@@ -1,0 +1,21 @@
+id: tu_la_binh
+lang: en
+name: {en: "ASURA FOOTMAN", zh: 修羅卒}
+subtitle: {en: "CONSCRIPT OF THE ENDLESS WAR", zh: 苦戰之卒}
+realm: a_tu_la
+element: hoa
+rarity: normal
+level: 3
+hp: 100
+stage: 1
+retreat: 1
+art_prompt: >
+  a scarred four-armed foot soldier in battered red lacquer armor charging 
+  through smoke, broken spears on the field
+traits:
+  - {glyph: 火, label: {en: EMBER, zh: 火}}
+attacks:
+  - name: {en: "Reckless Charge", zh: 猛突}
+    cost: [hoa]
+    damage: 60
+    text: {en: "This card takes 10 recoil damage.", zh: "本牌承受十點反噬。"}
